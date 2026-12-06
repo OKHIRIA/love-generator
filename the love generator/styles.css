@@ -1,0 +1,203 @@
+/* Love Generator — visual refresh only */
+:root {
+    color-scheme: dark;
+    --bg-deep: #170d20;
+    --bg-mid: #32102c;
+    --pink: #ff5d91;
+    --pink-light: #ffb4ca;
+    --text: #fff7fb;
+    --muted: #f8dce7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--bg-deep);
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    padding: clamp(1.25rem, 5vw, 3.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.5rem, 2.5vw, 1.5rem);
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 18% 18%, rgba(255, 93, 145, 0.22), transparent 38%),
+        radial-gradient(ellipse at 84% 78%, rgba(160, 67, 178, 0.20), transparent 40%),
+        linear-gradient(135deg, var(--bg-deep), var(--bg-mid) 55%, #1b102b);
+}
+
+/* Soft decorative glow without adding or moving content */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    width: min(48vw, 24rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.24;
+    pointer-events: none;
+}
+
+body::before {
+    top: -12rem;
+    left: -10rem;
+    background: #ff3e83;
+}
+
+body::after {
+    right: -12rem;
+    bottom: -14rem;
+    background: #8b4bdb;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 750;
+    text-align: center;
+}
+
+h1 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(30%, 17rem);
+    min-height: clamp(6.5rem, 18vw, 11rem);
+    padding: clamp(0.75rem, 2.5vw, 1.5rem);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1.5rem;
+    color: var(--text);
+    font-size: clamp(1.15rem, 3.4vw, 2.1rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    background: linear-gradient(145deg, rgba(255,255,255,0.13), rgba(255,255,255,0.045));
+    box-shadow: 0 1.1rem 3rem rgba(0, 0, 0, 0.22), inset 0 1px rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+h2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(5.5rem, 15vw, 8.5rem);
+    min-height: clamp(5.5rem, 15vw, 8.5rem);
+    flex: 0 0 auto;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 180, 202, 0.8);
+    color: #fff;
+    font-size: clamp(1.45rem, 4.5vw, 2.6rem);
+    background: linear-gradient(145deg, #ff6b9b, #d83278);
+    box-shadow: 0 0 0 0.45rem rgba(255, 93, 145, 0.12), 0 1rem 2.5rem rgba(0,0,0,0.28);
+}
+
+#message {
+    display: block;
+    flex: 0 0 100%;
+    margin-top: clamp(0.75rem, 2vw, 1.5rem);
+    color: var(--pink-light);
+    font-size: clamp(1.65rem, 5vw, 2.5rem);
+    letter-spacing: 0.16em;
+    text-shadow: 0 0 1.5rem rgba(255, 93, 145, 0.35);
+}
+
+#btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 9rem;
+    min-height: 3.25rem;
+    margin-top: clamp(0.5rem, 1.5vw, 1rem);
+    padding: 0.8rem 2rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6b9b, #d83278);
+    box-shadow: 0 0.7rem 1.8rem rgba(216, 50, 120, 0.32);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 1rem 2rem rgba(216, 50, 120, 0.4);
+}
+
+#btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+#btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+/* Small-screen tuning: keep the same name → percentage → FLAMES → button order */
+@media (max-width: 520px) {
+    body {
+        padding: 1.25rem 0.85rem;
+        gap: 0.7rem;
+    }
+
+    h1 {
+        width: calc((100% - 6.5rem - 1.4rem) / 2);
+        min-height: 6.25rem;
+        padding: 0.65rem 0.45rem;
+        border-radius: 1.1rem;
+        font-size: clamp(1rem, 4.5vw, 1.35rem);
+    }
+
+    h2 {
+        width: 5.8rem;
+        min-height: 5.8rem;
+        font-size: 1.55rem;
+    }
+
+    #message {
+        margin-top: 0.9rem;
+        font-size: clamp(1.45rem, 7vw, 1.9rem);
+        letter-spacing: 0.13em;
+    }
+
+    #btn {
+        min-width: 10rem;
+        min-height: 3.2rem;
+        margin-top: 0.5rem;
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
